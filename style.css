@@ -1,0 +1,126 @@
+body {
+    background-image: url(bg.jpg); 
+    background-repeat: no-repeat;
+    background-size: cover;
+    font-family: monospace;
+    margin : 0px;
+}
+.flex-head { 
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+   
+}
+
+.right-head { 
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+   
+    align-items : flex-start !important;
+    justify-content: flex-end !important
+}
+
+.r-1 { 
+    display: flex;
+    gap : 90px ;
+    font-size: 15px;
+    font-weight: 600;
+    color : #697472;
+
+}
+.r-2 { 
+    display: flex;
+    gap : 107px ;
+    font-size: 15px;
+    font-weight: 600;
+    color  :#697472 ; 
+}
+.banner { 
+    height  : 100vh ;
+    overflow : hidden ;
+    position  : relative ;
+
+}
+.banner .product { 
+    width  : 500px ;   
+    height : 500px ;
+    position : absolute  ; 
+    bottom : 300px ; 
+    left : 45% ; 
+    transform : translateX(-50%) ;
+    z-index : 1  ; 
+    transition : 0.7s ; 
+    --left : -1050px ; 
+    display:flex;
+ } 
+
+ .banner .product .soda { 
+    
+    background : 
+     var(--url) var(--left) 0 ,
+     url(mockup.png);
+    background-size : auto 100% ;
+    width : 580px ; 
+    aspect-ratio: 2 / 2.6 ;
+    background-blend-mode : multiply ;
+    mask-image : url(mockup.png);
+    mask-size : auto 100% ; 
+    transition: 0.7s;
+    position : absolute ; 
+    left : 50% ; 
+    transform : translateX(-50%);
+ }
+
+ .banner .product:hover { 
+    --left : -400px ; 
+    transform : translateX(-50%) translateY(-120px) ;
+    cursor: pointer;
+ }
+
+ .banner .cloud  {
+    position: absolute;
+    inset : 0 0 0 0 ;
+    pointer-events: none ;
+ }
+ .banner .cloud img { 
+    position : absolute ;
+    transition: 0.7s;
+ }
+ .banner .cloud img:nth-child(1) { 
+    height : 600px ;  
+    left : 50% ;
+    transform : translateX(-50%) ; 
+    bottom : -250px ; 
+
+ }
+ .banner:has(.product:hover) .cloud img:nth-child(1) { 
+    transform : translate(-50%) translateY(50px) ;
+ }
+.banner .cloud img:nth-child(2) { 
+    height : 820px ;  
+    left : 81% ;
+    transform : translateX(-50%) ; 
+     
+
+ }
+ .banner:has(.product:hover) .cloud img:nth-child(2) { 
+    transform : translateX(4%) ;
+ }
+.banner .cloud img:nth-child(3) { 
+    height : 820px ;  
+    right : 75% ;
+    transform : translateX(40%) ; 
+    
+ }
+ .banner:has(.product:hover) .cloud img:nth-child(3) { 
+    transform : translateX(-1%) ;
+ }
+
+ .banner .product .soda:nth-child(2) { 
+    opacity: 0;
+ }
+
+ .banner .product:hover .soda:nth-child(2) { 
+    opacity: 1 ;
+ }
